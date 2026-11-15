@@ -35,3 +35,10 @@ Paths are normalised before lookup, so `'/a/./b/../b'` and `'/a/b'` refer to the
 The package exports `MemoryFileSystem` and the factory `createMemoryFileSystem()`, plus the error-code string constants `ENOENT`, `EEXIST`, `EISDIR`, `ENOTDIR`, `EINVAL`, `EBADF`, and `EACCES`.
 
 `MemoryFileSystem` provides: `readFileSync`, `writeFileSync`, `mkdirSync`, `readdirSync`, `unlinkSync`, `rmdirSync`, `statSync`, `lstatSync`, `symlinkSync`, `readlinkSync`, `existsSync`, `realpathSync`, `copyFileSync`, `renameSync`, `openSync`, `closeSync`, `fstatSync`, `readSync`, and `writeSync`. Two helpers, `dump()` and `reset()`, are included for test setup and teardown; `dump()` returns a deep copy of the tree so inspecting it cannot mutate the live filesystem.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
